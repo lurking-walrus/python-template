@@ -45,6 +45,12 @@ environments, and rollback procedure in the derived application's repository.
   migration, and rollback notes.
 - Apply only from a protected deployment environment after review, then verify
   the resulting live state.
+- Run every deploy step that can print AWS output as
+  `./scripts/guard-deploy-log.sh <command>`: it withholds a line that carries a
+  Lambda environment, a secret value or a private key, and fails the step. The
+  `Deploy logs print no secrets` check (`.github/workflows/deploy-guards.yml`)
+  runs `scripts/check-deploy-logs.sh` on every pull request; add a step there
+  that fails an unguarded deploy command when the first deploy lands.
 - Do not create accounts, DNS records, paid resources, production data changes,
   or public endpoints without explicit user authority.
 - Prefer pay-per-use services; treat persistent databases, NAT gateways, public
