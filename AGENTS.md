@@ -13,3 +13,7 @@ changing this template or provisioning cloud resources.
 - [`archive/`](./archive/) holds historical/superseded documentation and
   records only. Do not treat anything under it as current state or use it to
   inform new work.
+
+## AWS access
+
+Never ask the owner to sign in to AWS, and never use a stored access key. Reach AWS through GitHub Actions with OIDC. In lurking-walrus repositories, follow the org's [Agent AWS access](https://github.com/lurking-walrus/gh-automation-private/blob/main/docs/AGENT-AWS-ACCESS.md) guide (org members only).
