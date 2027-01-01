@@ -37,3 +37,9 @@ jobs:
       # script, `tofu apply`) as `extra-deploy-pattern` when the first deploy
       # lands; `sst deploy` and `db:deploy` are already covered.
       - uses: lurking-walrus/gh-automation/actions/deploy-guards@58c3d853b7374c4697ac8d434bbd063500ba4441
+      # Keep this last: it checks the repository out again, with full history.
+      - name: Gitleaks (full history)
+        if: ${{ !cancelled() }}
+        uses: lurking-walrus/gh-automation/actions/secret-scan@cd95c3da321e2d7b0832a4c3b75cf99e5c585898 # main 2026-12-29
+        with:
+          all-branches: "false"
