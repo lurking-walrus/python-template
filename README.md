@@ -40,10 +40,9 @@ For agent and cloud/IaC boundaries, read [`docs/agent.md`](./docs/agent.md) and
   suppressed — see `[tool.pyright]` in `pyproject.toml`), pytest, pre-commit hooks.
 - **CI** — `.github/workflows/ci.yml` calls the shared reusable workflow in
   [`kornsour/gh-automation`](https://github.com/kornsour/gh-automation).
-- **Dependabot** — grouped weekly `pip` + `github-actions` updates with patch/minor auto-merge.
-- **Pre-commit autoupdate** — `.github/workflows/pre-commit-autoupdate.yml` runs
-  `pre-commit autoupdate` monthly and opens a PR, so pinned hook revs (notably
-  `ruff-pre-commit`) keep tracking the ruff version CI installs.
+- **Dependabot** — grouped weekly `uv`, `github-actions` and `pre-commit` updates
+  with patch/minor auto-merge. The `pre-commit` updates move the hook revisions in
+  `.pre-commit-config.yaml` (notably `ruff-pre-commit`).
 - **Branch protection** — a repository ruleset requiring the CI check on `main`.
 
 ## Cost-conscious CI by design
